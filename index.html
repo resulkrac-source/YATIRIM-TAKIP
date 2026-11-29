@@ -120,7 +120,7 @@
                             <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">PRO</span>
                         </h1>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" id="last-updated-text">
-                            19:24 itibarıyla 1 varlık güncellendi
+                            Canlı piyasa verileri senkronize ediliyor...
                         </p>
                     </div>
                 </div>
@@ -671,14 +671,14 @@
                 { symbol: 'QQQ', name: 'Nasdaq 100 ETF (TRY)', price: 25870.00, change: 0.88, liveType: 'yahoo', ticker: 'QQQ' }
             ],
             'Kripto Para': [
-                { symbol: 'BTC', name: 'Bitcoin (BTC)', price: 4850000.00, change: 2.45, liveType: 'crypto', ticker: 'BTC' },
-                { symbol: 'ETH', name: 'Ethereum (ETH)', price: 175000.00, change: 1.75, liveType: 'crypto', ticker: 'ETH' },
-                { symbol: 'SOL', name: 'Solana (SOL)', price: 11850.00, change: 4.10, liveType: 'crypto', ticker: 'SOL' },
-                { symbol: 'BNB', name: 'BNB (BNB)', price: 33400.00, change: 1.12, liveType: 'crypto', ticker: 'BNB' },
-                { symbol: 'XRP', name: 'Ripple (XRP)', price: 74.50, change: 3.25, liveType: 'crypto', ticker: 'XRP' },
-                { symbol: 'AVAX', name: 'Avalanche (AVAX)', price: 2140.00, change: 2.05, liveType: 'crypto', ticker: 'AVAX' },
-                { symbol: 'DOGE', name: 'Dogecoin (DOGE)', price: 19.80, change: 5.40, liveType: 'crypto', ticker: 'DOGE' },
-                { symbol: 'USDT', name: 'Tether (USDT)', price: 50.76, change: 0.05, liveType: 'crypto', ticker: 'USDT' }
+                { symbol: 'BTC', name: 'Bitcoin (BTC)', price: 3350000.00, change: 0.00, liveType: 'crypto', ticker: 'BTC' },
+                { symbol: 'ETH', name: 'Ethereum (ETH)', price: 115000.00, change: 0.00, liveType: 'crypto', ticker: 'ETH' },
+                { symbol: 'SOL', name: 'Solana (SOL)', price: 7200.00, change: 0.00, liveType: 'crypto', ticker: 'SOL' },
+                { symbol: 'BNB', name: 'BNB (BNB)', price: 24500.00, change: 0.00, liveType: 'crypto', ticker: 'BNB' },
+                { symbol: 'XRP', name: 'Ripple (XRP)', price: 74.50, change: 0.00, liveType: 'crypto', ticker: 'XRP' },
+                { symbol: 'AVAX', name: 'Avalanche (AVAX)', price: 1450.00, change: 0.00, liveType: 'crypto', ticker: 'AVAX' },
+                { symbol: 'DOGE', name: 'Dogecoin (DOGE)', price: 13.50, change: 0.00, liveType: 'crypto', ticker: 'DOGE' },
+                { symbol: 'USDT', name: 'Tether (USDT)', price: 50.76, change: 0.00, liveType: 'crypto', ticker: 'USDT' }
             ],
             'Yatırım Fonu (TEFAS)': [
                 { symbol: 'PPF', name: 'Para Piyasası Fonu', price: 1.45, change: 0.13 },
@@ -727,7 +727,7 @@
             { id: 'usd', label: 'USD/TRY', price: 50.74, unit: '₺', change: 0.12 },
             { id: 'eur', label: 'EUR/TRY', price: 55.26, unit: '₺', change: 0.28 },
             { id: 'bist', label: 'BIST 100', price: 10977.01, unit: 'Puan', change: 1.14 },
-            { id: 'btc', label: 'BTC/TRY', price: 4850000, unit: '₺', change: 2.45 }
+            { id: 'btc', label: 'BTC/TRY', price: 3350000, unit: '₺', change: 0.00 }
         ];
 
         let appState = {
@@ -794,9 +794,102 @@
             renderAll();
             renderIconsSafe();
 
+            // Sayfa açılır açılmaz gerçek canlı BTC/TRY, USD/TRY ve portföy fiyatlarını otomatik çek
+            bootstrapLiveMarketData();
+
             document.getElementById('tx-quantity').addEventListener('input', updateTransactionPreview);
             document.getElementById('tx-price').addEventListener('input', updateTransactionPreview);
         });
+
+        async function bootstrapLiveMarketData() {
+            const liveUsd = await ensureLiveUsdRate(true);
+            const btcQuote = await fetchRealBtcTryPrice(liveUsd);
+            if (btcQuote && btcQuote.priceTry > 0) {
+                const btcTicker = tickerItems.find(t => t.id === 'btc');
+                if (btcTicker) {
+                    btcTicker.price = Math.round(btcQuote.priceTry);
+                    if (typeof btcQuote.change24h === 'number') {
+                        btcTicker.change = Number(btcQuote.change24h.toFixed(2));
+                    }
+                }
+                const btcCat = (MARKET_CATALOG['Kripto Para'] || []).find(i => i.symbol === 'BTC');
+                if (btcCat) btcCat.price = Math.round(btcQuote.priceTry);
+                if (appState.customPrices['Kripto Para::BTC'] !== undefined) {
+                    appState.customPrices['Kripto Para::BTC'] = Math.round(btcQuote.priceTry);
+                }
+            }
+
+            const metrics = calculatePortfolioMetrics();
+            if (metrics.holdings.length > 0) {
+                for (const h of metrics.holdings) {
+                    if (h.category === 'Kripto Para' || h.category === 'BIST Hisse Senedi' || h.category === 'ABD Borsası & ETF' || h.category === 'Döviz') {
+                        const fresh = await resolveLiveAssetQuote(h.asset, h.category);
+                        if (fresh && fresh.priceTry > 0) {
+                            appState.customPrices[h.key] = fresh.priceTry;
+                        }
+                    }
+                }
+            }
+
+            const now = new Date();
+            appState.lastUpdated = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            saveState();
+            renderAll();
+
+            if (document.getElementById('tx-category').value === 'Kripto Para') {
+                onAssetSelectChange();
+            }
+        }
+
+        async function fetchRealBtcTryPrice(usdRate) {
+            // 1. CoinGecko Doğrudan TRY + 24s Değişim
+            try {
+                const cgRes = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=try,usd&include_24hr_change=true');
+                if (cgRes.ok) {
+                    const cgData = await cgRes.json();
+                    if (cgData?.bitcoin?.try > 0) {
+                        return {
+                            priceTry: cgData.bitcoin.try,
+                            change24h: cgData.bitcoin.try_24h_change || 0,
+                            source: 'CoinGecko Canlı TRY'
+                        };
+                    }
+                }
+            } catch (e) {}
+
+            // 2. Binance Doğrudan BTCTRY 24hr
+            try {
+                const bTry = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCTRY');
+                if (bTry.ok) {
+                    const d = await bTry.json();
+                    if (d && parseFloat(d.lastPrice) > 0) {
+                        return {
+                            priceTry: parseFloat(d.lastPrice),
+                            change24h: parseFloat(d.priceChangePercent || 0),
+                            source: 'Binance BTCTRY'
+                        };
+                    }
+                }
+            } catch (e) {}
+
+            // 3. Coinbase BTC-USD × Canlı USD/TRY
+            try {
+                const cbRes = await fetch('https://api.coinbase.com/v2/prices/BTC-USD/spot');
+                if (cbRes.ok) {
+                    const cbData = await cbRes.json();
+                    const usdVal = parseFloat(cbData?.data?.amount || 0);
+                    if (usdVal > 0) {
+                        return {
+                            priceTry: usdVal * usdRate,
+                            change24h: 0,
+                            source: 'Coinbase BTC-USD × TRY'
+                        };
+                    }
+                }
+            } catch (e) {}
+
+            return null;
+        }
 
         function loadState() {
             try {
@@ -1570,42 +1663,21 @@
             const isCryptoCandidate = categoryHint === 'Kripto Para' || knownCryptos.includes(cleanCoin);
 
             if (isCryptoCandidate && cleanCoin.length >= 2) {
-                try {
-                    const binanceTryRes = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${cleanCoin}TRY`);
-                    if (binanceTryRes.ok) {
-                        const bTryData = await binanceTryRes.json();
-                        if (bTryData && bTryData.price && parseFloat(bTryData.price) > 0) {
-                            const directTry = parseFloat(bTryData.price);
-                            return {
-                                symbol: cleanCoin,
-                                displayName: cleanCoin,
-                                priceTry: Number(directTry.toFixed(directTry < 1 ? 6 : 2)),
-                                source: 'Binance Canlı TRY Piyasası',
-                                liveType: 'crypto',
-                                resolvedTicker: cleanCoin
-                            };
-                        }
+                if (cleanCoin === 'BTC') {
+                    const btcDirect = await fetchRealBtcTryPrice(usdRate);
+                    if (btcDirect && btcDirect.priceTry > 0) {
+                        return {
+                            symbol: 'BTC',
+                            displayName: 'BTC',
+                            priceTry: Math.round(btcDirect.priceTry),
+                            source: btcDirect.source,
+                            liveType: 'crypto',
+                            resolvedTicker: 'BTC'
+                        };
                     }
-                } catch (e) {}
+                }
 
-                try {
-                    const binanceUsdtRes = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${cleanCoin}USDT`);
-                    if (binanceUsdtRes.ok) {
-                        const bData = await binanceUsdtRes.json();
-                        if (bData && bData.price && parseFloat(bData.price) > 0) {
-                            const tryPrice = parseFloat(bData.price) * usdRate;
-                            return {
-                                symbol: cleanCoin,
-                                displayName: cleanCoin,
-                                priceTry: Number(tryPrice.toFixed(tryPrice < 1 ? 6 : 2)),
-                                source: 'Binance Canlı Kripto (USD×TRY)',
-                                liveType: 'crypto',
-                                resolvedTicker: cleanCoin
-                            };
-                        }
-                    }
-                } catch (e) {}
-
+                // 3a. CoinGecko Arama + Doğrudan TRY Fiyatı
                 try {
                     const searchRes = await fetch(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(cleanCoin)}`);
                     if (searchRes.ok) {
@@ -1627,6 +1699,45 @@
                                     };
                                 }
                             }
+                        }
+                    }
+                } catch (e) {}
+
+                // 3b. Binance Doğrudan TRY Paritesi
+                try {
+                    const binanceTryRes = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${cleanCoin}TRY`);
+                    if (binanceTryRes.ok) {
+                        const bTryData = await binanceTryRes.json();
+                        if (bTryData && bTryData.price && parseFloat(bTryData.price) > 0) {
+                            const directTry = parseFloat(bTryData.price);
+                            return {
+                                symbol: cleanCoin,
+                                displayName: cleanCoin,
+                                priceTry: Number(directTry.toFixed(directTry < 1 ? 6 : 2)),
+                                source: 'Binance Canlı TRY Piyasası',
+                                liveType: 'crypto',
+                                resolvedTicker: cleanCoin
+                            };
+                        }
+                    }
+                } catch (e) {}
+
+                // 3c. Coinbase Spot USD × Güncel USD/TRY
+                try {
+                    const cbRes = await fetch(`https://api.coinbase.com/v2/prices/${cleanCoin}-USD/spot`);
+                    if (cbRes.ok) {
+                        const cbData = await cbRes.json();
+                        const usdVal = parseFloat(cbData?.data?.amount || 0);
+                        if (usdVal > 0) {
+                            const tryPrice = usdVal * usdRate;
+                            return {
+                                symbol: cleanCoin,
+                                displayName: cleanCoin,
+                                priceTry: Number(tryPrice.toFixed(tryPrice < 1 ? 6 : 2)),
+                                source: 'Coinbase Canlı (USD×TRY)',
+                                liveType: 'crypto',
+                                resolvedTicker: cleanCoin
+                            };
                         }
                     }
                 } catch (e) {}
@@ -1656,26 +1767,6 @@
                         resolvedTicker: ticker
                     };
                 }
-            }
-
-            if (!isCryptoCandidate && cleanCoin.length >= 2) {
-                try {
-                    const binanceTryRes = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${cleanCoin}TRY`);
-                    if (binanceTryRes.ok) {
-                        const bData = await binanceTryRes.json();
-                        if (bData && bData.price) {
-                            const tryPrice = parseFloat(bData.price);
-                            return {
-                                symbol: cleanCoin,
-                                displayName: cleanCoin,
-                                priceTry: Number(tryPrice.toFixed(tryPrice < 1 ? 6 : 2)),
-                                source: 'Binance Canlı TRY',
-                                liveType: 'crypto',
-                                resolvedTicker: cleanCoin
-                            };
-                        }
-                    }
-                } catch (e) {}
             }
 
             return null;
@@ -1896,19 +1987,18 @@
                 if (icon) icon.classList.add('animate-spin');
                 showToast('Canlı piyasa verileri güncelleniyor...', 'info');
 
-                await ensureLiveUsdRate(true);
+                const liveUsd = await ensureLiveUsdRate(true);
 
-                try {
-                    const btcRes = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCTRY');
-                    if (btcRes.ok) {
-                        const btcData = await btcRes.json();
-                        const btcTicker = tickerItems.find(t => t.id === 'btc');
-                        if (btcTicker && btcData.lastPrice) {
-                            btcTicker.price = Number(parseFloat(btcData.lastPrice).toFixed(0));
-                            btcTicker.change = Number(parseFloat(btcData.priceChangePercent || 0).toFixed(2));
+                const btcFresh = await fetchRealBtcTryPrice(liveUsd);
+                if (btcFresh && btcFresh.priceTry > 0) {
+                    const btcTicker = tickerItems.find(t => t.id === 'btc');
+                    if (btcTicker) {
+                        btcTicker.price = Math.round(btcFresh.priceTry);
+                        if (typeof btcFresh.change24h === 'number') {
+                            btcTicker.change = Number(btcFresh.change24h.toFixed(2));
                         }
                     }
-                } catch (e) {}
+                }
 
                 const metrics = calculatePortfolioMetrics();
                 for (const h of metrics.holdings) {
