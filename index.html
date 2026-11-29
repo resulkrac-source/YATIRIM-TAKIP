@@ -412,7 +412,7 @@
                 </table>
             </div>
             <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-4">
-                Güncel fiyatı tabloda doğrudan yazarak güncelleyin. Piyasa fiyatları 29 Kasım 2026 referans kurları ile senkronizedir.
+                Güncel fiyatı tabloda doğrudan yazarak güncelleyin. Piyasa fiyatları canlı kaynaklar ve referans kurlar ile senkronizedir.
             </p>
         </section>
 
@@ -1420,6 +1420,7 @@
             const manualInput = document.getElementById('tx-manual-symbol');
             const customNameInput = document.getElementById('tx-custom-name');
             const priceInput = document.getElementById('tx-price');
+            const category = document.getElementById('tx-category').value;
 
             lastResolvedMeta = null;
 
@@ -1432,9 +1433,25 @@
             } else {
                 manualInput.value = '';
                 customNameInput.value = '';
+                const symbolVal = assetSelect.value;
                 const price = selectedOption ? selectedOption.getAttribute('data-price') : '';
                 if (price) priceInput.value = price;
-                setLiveFetchStatus('Katalog referans fiyatı getirildi.', 'neutral');
+
+                const catList = MARKET_CATALOG[category] || [];
+                const foundItem = catList.find(i => i.symbol === symbolVal);
+                const querySymbol = foundItem && foundItem.ticker ? foundItem.ticker : symbolVal;
+
+                setLiveFetchStatus(`"${symbolVal}" için canlı piyasa fiyatı doğrulanıyor...`, 'loading');
+                resolveLiveAssetQuote(querySymbol, category).then(resolved => {
+                    if (resolved && resolved.priceTry > 0 && document.getElementById('tx-asset-select').value === symbolVal) {
+                        priceInput.value = resolved.priceTry;
+                        lastResolvedMeta = resolved;
+                        updateTransactionPreview();
+                        setLiveFetchStatus(`Canlı fiyat güncel: ${formatNumber(resolved.priceTry, 2, 4)} ₺ (${resolved.source})`, 'success');
+                    } else {
+                        setLiveFetchStatus('Referans piyasa fiyatı getirildi.', 'neutral');
+                    }
+                });
             }
             updateTransactionPreview();
         }
@@ -1471,6 +1488,32 @@
             badge.innerHTML = `<span>${icons[state] || ''}${text}</span>`;
         }
 
+        let lastFxFetchTime = 0;
+        async function ensureLiveUsdRate(force = false) {
+            const now = Date.now();
+            if (!force && (now - lastFxFetchTime) < 60000) {
+                return getUsdRate();
+            }
+            try {
+                const fxRes = await fetch('https://open.er-api.com/v6/latest/USD');
+                if (fxRes.ok) {
+                    const fxData = await fxRes.json();
+                    if (fxData && fxData.rates && fxData.rates['TRY']) {
+                        const liveUsd = Number(fxData.rates['TRY'].toFixed(4));
+                        const usdTicker = tickerItems.find(t => t.id === 'usd');
+                        if (usdTicker) usdTicker.price = Number(liveUsd.toFixed(2));
+                        if (fxData.rates['EUR']) {
+                            const eurTicker = tickerItems.find(t => t.id === 'eur');
+                            if (eurTicker) eurTicker.price = Number((liveUsd / fxData.rates['EUR']).toFixed(2));
+                        }
+                        lastFxFetchTime = now;
+                        return liveUsd;
+                    }
+                }
+            } catch (e) {}
+            return getUsdRate();
+        }
+
         async function resolveLiveAssetQuote(rawQuery, categoryHint = '') {
             let query = (rawQuery || '').trim().toUpperCase();
             if (!query) return null;
@@ -1479,7 +1522,7 @@
                 query = TURKISH_SYMBOL_ALIASES[query];
             }
 
-            const usdRate = getUsdRate();
+            const usdRate = await ensureLiveUsdRate(false);
 
             for (const [cat, list] of Object.entries(MARKET_CATALOG)) {
                 const match = list.find(i =>
@@ -1487,7 +1530,7 @@
                     (i.ticker && i.ticker.toUpperCase() === query) ||
                     (i.ticker && i.ticker.toUpperCase() === `${query}.IS`)
                 );
-                if (match && match.liveType !== 'yahoo' && match.liveType !== 'crypto' && match.liveType !== 'forex') {
+                if (match && !match.liveType) {
                     return {
                         symbol: match.symbol,
                         displayName: match.symbol,
@@ -1506,9 +1549,6 @@
                         const fxData = await fxRes.json();
                         if (fxData && fxData.rates && fxData.rates[query] && fxData.rates['TRY']) {
                             const liveUsdTry = fxData.rates['TRY'];
-                            const usdTicker = tickerItems.find(t => t.id === 'usd');
-                            if (usdTicker) usdTicker.price = Number(liveUsdTry.toFixed(2));
-
                             const priceInTry = query === 'USD'
                                 ? liveUsdTry
                                 : (liveUsdTry / fxData.rates[query]);
@@ -1525,20 +1565,22 @@
                 } catch (e) {}
             }
 
-            if (categoryHint === 'Kripto Para' || ['BTC','ETH','SOL','BNB','XRP','AVAX','DOGE','ADA','DOT','LINK','TON','PEPE','SHIB','SUI','ARB','NEAR','FET','RENDER','INJ','APT','OP','MATIC','POL','TRX','LTC','BCH','UNI','ATOM'].includes(query)) {
+            const knownCryptos = ['BTC','ETH','SOL','BNB','XRP','AVAX','DOGE','ADA','DOT','LINK','TON','PEPE','SHIB','SUI','ARB','NEAR','FET','RENDER','INJ','APT','OP','MATIC','POL','TRX','LTC','BCH','UNI','ATOM','USDT'];
+            const cleanCoin = query.replace(/-USD$|-TRY$|USDT$|TRY$/, '');
+            const isCryptoCandidate = categoryHint === 'Kripto Para' || knownCryptos.includes(cleanCoin);
+
+            if (isCryptoCandidate && cleanCoin.length >= 2) {
                 try {
-                    const cleanCoin = query.replace(/-USD$|-TRY$|USDT$/, '');
-                    const binanceRes = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${cleanCoin}USDT`);
-                    if (binanceRes.ok) {
-                        const bData = await binanceRes.json();
-                        if (bData && bData.price) {
-                            const usdtPrice = parseFloat(bData.price);
-                            const tryPrice = usdtPrice * usdRate;
+                    const binanceTryRes = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${cleanCoin}TRY`);
+                    if (binanceTryRes.ok) {
+                        const bTryData = await binanceTryRes.json();
+                        if (bTryData && bTryData.price && parseFloat(bTryData.price) > 0) {
+                            const directTry = parseFloat(bTryData.price);
                             return {
                                 symbol: cleanCoin,
                                 displayName: cleanCoin,
-                                priceTry: Number(tryPrice.toFixed(tryPrice < 1 ? 6 : 2)),
-                                source: 'Binance Canlı Kripto',
+                                priceTry: Number(directTry.toFixed(directTry < 1 ? 6 : 2)),
+                                source: 'Binance Canlı TRY Piyasası',
                                 liveType: 'crypto',
                                 resolvedTicker: cleanCoin
                             };
@@ -1547,10 +1589,28 @@
                 } catch (e) {}
 
                 try {
-                    const searchRes = await fetch(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(query)}`);
+                    const binanceUsdtRes = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${cleanCoin}USDT`);
+                    if (binanceUsdtRes.ok) {
+                        const bData = await binanceUsdtRes.json();
+                        if (bData && bData.price && parseFloat(bData.price) > 0) {
+                            const tryPrice = parseFloat(bData.price) * usdRate;
+                            return {
+                                symbol: cleanCoin,
+                                displayName: cleanCoin,
+                                priceTry: Number(tryPrice.toFixed(tryPrice < 1 ? 6 : 2)),
+                                source: 'Binance Canlı Kripto (USD×TRY)',
+                                liveType: 'crypto',
+                                resolvedTicker: cleanCoin
+                            };
+                        }
+                    }
+                } catch (e) {}
+
+                try {
+                    const searchRes = await fetch(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(cleanCoin)}`);
                     if (searchRes.ok) {
                         const sData = await searchRes.json();
-                        const coin = (sData.coins || []).find(c => c.symbol.toUpperCase() === query) || (sData.coins || [])[0];
+                        const coin = (sData.coins || []).find(c => c.symbol.toUpperCase() === cleanCoin) || (sData.coins || [])[0];
                         if (coin && coin.id) {
                             const pRes = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${coin.id}&vs_currencies=try`);
                             if (pRes.ok) {
@@ -1559,9 +1619,9 @@
                                     const tryVal = pData[coin.id].try;
                                     return {
                                         symbol: coin.symbol.toUpperCase(),
-                                        displayName: `${coin.symbol.toUpperCase()} (${coin.name})`,
+                                        displayName: coin.symbol.toUpperCase(),
                                         priceTry: Number(tryVal.toFixed(tryVal < 1 ? 6 : 2)),
-                                        source: 'CoinGecko Canlı',
+                                        source: 'CoinGecko Canlı TRY',
                                         liveType: 'crypto',
                                         resolvedTicker: coin.symbol.toUpperCase()
                                     };
@@ -1591,27 +1651,27 @@
                         symbol: cleanLabel,
                         displayName: cleanLabel,
                         priceTry: yahooQuote.priceTry,
-                        source: ticker.endsWith('.IS') ? 'Borsa İstanbul (BIST)' : 'Küresel Piyasa (Yahoo Finance)',
+                        source: ticker.endsWith('.IS') ? 'Borsa İstanbul (BIST Canlı)' : 'Küresel Piyasa (Canlı)',
                         liveType: 'yahoo',
                         resolvedTicker: ticker
                     };
                 }
             }
 
-            if (categoryHint !== 'Kripto Para') {
+            if (!isCryptoCandidate && cleanCoin.length >= 2) {
                 try {
-                    const binanceRes = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${query}USDT`);
-                    if (binanceRes.ok) {
-                        const bData = await binanceRes.json();
+                    const binanceTryRes = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${cleanCoin}TRY`);
+                    if (binanceTryRes.ok) {
+                        const bData = await binanceTryRes.json();
                         if (bData && bData.price) {
-                            const tryPrice = parseFloat(bData.price) * usdRate;
+                            const tryPrice = parseFloat(bData.price);
                             return {
-                                symbol: query,
-                                displayName: query,
+                                symbol: cleanCoin,
+                                displayName: cleanCoin,
                                 priceTry: Number(tryPrice.toFixed(tryPrice < 1 ? 6 : 2)),
-                                source: 'Binance Canlı Kripto',
+                                source: 'Binance Canlı TRY',
                                 liveType: 'crypto',
-                                resolvedTicker: query
+                                resolvedTicker: cleanCoin
                             };
                         }
                     }
@@ -1622,33 +1682,47 @@
         }
 
         async function fetchYahooChartQuote(ticker, usdRate) {
-            const targetUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?interval=1d&range=1d`;
-            const proxies = [
-                `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
-                `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`
+            const urls = [
+                `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?interval=1m&range=1d`,
+                `https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?interval=1m&range=1d`
             ];
 
-            for (const proxyUrl of proxies) {
-                try {
-                    const controller = new AbortController();
-                    const timeoutId = setTimeout(() => controller.abort(), 4500);
-                    const res = await fetch(proxyUrl, { signal: controller.signal });
-                    clearTimeout(timeoutId);
-                    if (!res.ok) continue;
+            for (const targetUrl of urls) {
+                const proxies = [
+                    `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
+                    `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+                    `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`
+                ];
 
-                    const data = await res.json();
-                    const meta = data?.chart?.result?.[0]?.meta;
-                    if (meta && typeof meta.regularMarketPrice === 'number' && meta.regularMarketPrice > 0) {
-                        const rawPrice = meta.regularMarketPrice;
-                        const currency = (meta.currency || 'USD').toUpperCase();
-                        const priceTry = currency === 'TRY' ? rawPrice : rawPrice * usdRate;
-                        return {
-                            priceTry: Number(priceTry.toFixed(priceTry < 1 ? 4 : 2)),
-                            currency,
-                            shortName: meta.shortName || ticker
-                        };
-                    }
-                } catch (e) {}
+                for (const proxyUrl of proxies) {
+                    try {
+                        const controller = new AbortController();
+                        const timeoutId = setTimeout(() => controller.abort(), 5000);
+                        const res = await fetch(proxyUrl, { signal: controller.signal });
+                        clearTimeout(timeoutId);
+                        if (!res.ok) continue;
+
+                        const data = await res.json();
+                        const result = data?.chart?.result?.[0];
+                        const meta = result?.meta;
+                        if (meta) {
+                            const closes = result?.indicators?.quote?.[0]?.close?.filter(v => typeof v === 'number' && v > 0) || [];
+                            const rawPrice = (typeof meta.regularMarketPrice === 'number' && meta.regularMarketPrice > 0)
+                                ? meta.regularMarketPrice
+                                : (closes.length > 0 ? closes[closes.length - 1] : 0);
+
+                            if (rawPrice > 0) {
+                                const currency = (meta.currency || 'USD').toUpperCase();
+                                const priceTry = currency === 'TRY' ? rawPrice : rawPrice * usdRate;
+                                return {
+                                    priceTry: Number(priceTry.toFixed(priceTry < 1 ? 4 : 2)),
+                                    currency,
+                                    shortName: meta.shortName || ticker
+                                };
+                            }
+                        }
+                    } catch (e) {}
+                }
             }
             return null;
         }
@@ -1817,39 +1891,43 @@
         }
 
         async function simulateMarketTick(isManual = false) {
-            tickerItems.forEach(item => {
-                const volatility = item.id === 'btc' ? 0.0035 : item.id === 'bist' ? 0.002 : 0.0012;
-                const deltaPct = (Math.random() - 0.48) * volatility;
-                item.price = Number((item.price * (1 + deltaPct)).toFixed(item.id === 'btc' ? 0 : 2));
-                item.change = Number((item.change + deltaPct * 100).toFixed(2));
+            if (isManual) {
+                const icon = document.getElementById('refresh-icon');
+                if (icon) icon.classList.add('animate-spin');
+                showToast('Canlı piyasa verileri güncelleniyor...', 'info');
 
-                if (item.isCustom && item.assetKey) {
-                    appState.customPrices[item.assetKey] = item.price;
-                    if (appState.customTickers[item.assetKey]) {
-                        appState.customTickers[item.assetKey].change = item.change;
+                await ensureLiveUsdRate(true);
+
+                try {
+                    const btcRes = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCTRY');
+                    if (btcRes.ok) {
+                        const btcData = await btcRes.json();
+                        const btcTicker = tickerItems.find(t => t.id === 'btc');
+                        if (btcTicker && btcData.lastPrice) {
+                            btcTicker.price = Number(parseFloat(btcData.lastPrice).toFixed(0));
+                            btcTicker.change = Number(parseFloat(btcData.priceChangePercent || 0).toFixed(2));
+                        }
+                    }
+                } catch (e) {}
+
+                const metrics = calculatePortfolioMetrics();
+                for (const h of metrics.holdings) {
+                    const catList = MARKET_CATALOG[h.category] || [];
+                    const catMatch = catList.find(i => i.symbol.toLowerCase() === h.asset.toLowerCase());
+                    const customMeta = appState.customTickers?.[h.key];
+                    const lookupTicker = customMeta?.resolvedTicker || catMatch?.ticker || h.asset;
+
+                    const fresh = await resolveLiveAssetQuote(lookupTicker, h.category);
+                    if (fresh && fresh.priceTry > 0) {
+                        const prev = appState.customPrices[h.key] || h.currentPrice || fresh.priceTry;
+                        const pctChange = prev > 0 ? ((fresh.priceTry - prev) / prev) * 100 : 0;
+                        appState.customPrices[h.key] = fresh.priceTry;
+                        if (customMeta) {
+                            customMeta.change = Number(pctChange.toFixed(2));
+                        }
                     }
                 }
-            });
 
-            Object.keys(MARKET_CATALOG).forEach(cat => {
-                MARKET_CATALOG[cat].forEach(asset => {
-                    const vol = cat === 'Kripto Para' ? 0.0035 : cat === 'BIST Hisse Senedi' ? 0.0025 : 0.0012;
-                    const delta = (Math.random() - 0.48) * vol;
-                    asset.price = Number((asset.price * (1 + delta)).toFixed(2));
-
-                    if (asset.symbol === 'Gram altın') asset.price = tickerItems.find(t => t.id === 'gram').price;
-                    if (asset.symbol === 'USD') asset.price = tickerItems.find(t => t.id === 'usd').price;
-                    if (asset.symbol === 'EUR') asset.price = tickerItems.find(t => t.id === 'eur').price;
-                    if (asset.symbol === 'BTC') asset.price = tickerItems.find(t => t.id === 'btc').price;
-
-                    const key = `${cat}::${asset.symbol}`;
-                    if (appState.customPrices[key] !== undefined) {
-                        appState.customPrices[key] = asset.price;
-                    }
-                });
-            });
-
-            if (isManual) {
                 const customKeys = Object.keys(appState.customTickers || {});
                 for (const key of customKeys) {
                     const meta = appState.customTickers[key];
@@ -1863,19 +1941,28 @@
                     }
                 }
                 syncCustomTickersToBar();
+
+                const now = new Date();
+                appState.lastUpdated = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+                saveState();
+                renderAll();
+
+                if (icon) setTimeout(() => icon.classList.remove('animate-spin'), 400);
+                showToast('Tüm canlı piyasa fiyatları gerçek kaynaklardan güncellendi.', 'success');
+                return;
             }
+
+            tickerItems.forEach(item => {
+                const volatility = item.id === 'btc' ? 0.0015 : item.id === 'bist' ? 0.001 : 0.0005;
+                const deltaPct = (Math.random() - 0.49) * volatility;
+                item.price = Number((item.price * (1 + deltaPct)).toFixed(item.id === 'btc' ? 0 : 2));
+                item.change = Number((item.change + deltaPct * 100).toFixed(2));
+            });
 
             const now = new Date();
             appState.lastUpdated = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
             saveState();
             renderAll();
-
-            if (isManual) {
-                const icon = document.getElementById('refresh-icon');
-                icon.classList.add('animate-spin');
-                setTimeout(() => icon.classList.remove('animate-spin'), 500);
-                showToast('Piyasa verileri anlık güncellendi.', 'success');
-            }
         }
 
         function manualRefreshPrices() {
@@ -1911,27 +1998,7 @@
         }
 
         async function fetchLiveExternalAPI() {
-            try {
-                showToast('Harici piyasa API verileri sorgulanıyor...', 'info');
-                const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=try');
-                if (!res.ok) throw new Error('API erişim sınırı');
-                const data = await res.json();
-                if (data.bitcoin && data.bitcoin.try) {
-                    const btcTry = data.bitcoin.try;
-                    const ethTry = data.ethereum.try;
-                    tickerItems.find(t => t.id === 'btc').price = btcTry;
-                    MARKET_CATALOG['Kripto Para'][0].price = btcTry;
-                    MARKET_CATALOG['Kripto Para'][1].price = ethTry;
-                    if (appState.customPrices['Kripto Para::BTC']) appState.customPrices['Kripto Para::BTC'] = btcTry;
-                    if (appState.customPrices['Kripto Para::ETH']) appState.customPrices['Kripto Para::ETH'] = ethTry;
-                    saveState();
-                    renderAll();
-                    showToast('CoinGecko canlı kripto fiyatları senkronize edildi!', 'success');
-                }
-            } catch (err) {
-                simulateMarketTick(true);
-                showToast('2026 Referans piyasa motoru ile güncel fiyatlar yenilendi.', 'info');
-            }
+            await simulateMarketTick(true);
         }
 
         function setDisplayCurrency(curr) {
