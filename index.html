@@ -120,7 +120,7 @@
                             <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">PRO</span>
                         </h1>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" id="last-updated-text">
-                            Canlı piyasa verileri senkronize ediliyor...
+                            Harem Altın & Binance verileri senkronize ediliyor...
                         </p>
                     </div>
                 </div>
@@ -163,7 +163,7 @@
                 </div>
 
                 <!-- Gerçek API Bağlantı Butonu -->
-                <button onclick="fetchLiveExternalAPI()" title="Canlı Döviz & Kripto API Senkronizasyonu" class="p-2.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition shadow-sm">
+                <button onclick="fetchLiveExternalAPI()" title="Canlı Harem Altın & Binance Senkronizasyonu" class="p-2.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition shadow-sm">
                     <i data-lucide="globe" class="w-4 h-4"></i>
                 </button>
 
@@ -185,8 +185,8 @@
                     </span>
                 </div>
                 <div class="mt-2.5">
-                    <div id="kpi-total-value" class="text-2xl font-bold text-slate-900 dark:text-white tabular-nums tracking-tight">29.824,1 ₺</div>
-                    <div id="kpi-total-value-sub" class="text-xs text-slate-400 dark:text-slate-500 mt-1 tabular-nums">≈ 587,78 $</div>
+                    <div id="kpi-total-value" class="text-2xl font-bold text-slate-900 dark:text-white tabular-nums tracking-tight">30.296,6 ₺</div>
+                    <div id="kpi-total-value-sub" class="text-xs text-slate-400 dark:text-slate-500 mt-1 tabular-nums">≈ 597,09 $</div>
                 </div>
             </div>
 
@@ -211,8 +211,8 @@
                     </span>
                 </div>
                 <div class="mt-2.5">
-                    <div id="kpi-unrealized-pnl" class="text-2xl font-bold text-[#DC2626] tabular-nums tracking-tight">-925,9 ₺ (-3%)</div>
-                    <div id="kpi-daily-change" class="text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">Günlük değişim: <span class="text-emerald-600 font-medium">+0,42%</span></div>
+                    <div id="kpi-unrealized-pnl" class="text-2xl font-bold text-[#DC2626] tabular-nums tracking-tight">-453,4 ₺ (-1,5%)</div>
+                    <div id="kpi-daily-change" class="text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">Harem Altın & Binance Canlı</div>
                 </div>
             </div>
 
@@ -249,7 +249,7 @@
                         <canvas id="allocationChart"></canvas>
                         <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-2">
                             <span class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Toplam</span>
-                            <span id="donut-center-total" class="text-base font-bold text-slate-900 dark:text-white tabular-nums mt-0.5">29,8 B ₺</span>
+                            <span id="donut-center-total" class="text-base font-bold text-slate-900 dark:text-white tabular-nums mt-0.5">30,3 B ₺</span>
                         </div>
                     </div>
                     <div id="allocation-legend" class="w-full space-y-2.5 max-h-48 overflow-y-auto pr-1"></div>
@@ -284,7 +284,7 @@
                     İşlem ekle
                 </h2>
                 <div id="live-fetch-status-badge" class="text-xs text-slate-400 flex items-center gap-1.5">
-                    <span>Canlı piyasa fiyatı otomatik getirilir</span>
+                    <span>Harem Altın (Alış/Satış) & Binance canlı fiyatı otomatik getirilir</span>
                 </div>
             </div>
 
@@ -292,8 +292,8 @@
                 <div class="lg:col-span-3">
                     <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Kategori</label>
                     <select id="tx-category" onchange="onCategoryChange()" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-emerald-500 transition">
-                        <option value="Döviz" selected>Döviz</option>
-                        <option value="Altın & Kıymetli Maden">Altın & Kıymetli Maden</option>
+                        <option value="Döviz">Döviz</option>
+                        <option value="Altın & Kıymetli Maden" selected>Altın & Kıymetli Maden</option>
                         <option value="BIST Hisse Senedi">BIST Hisse Senedi</option>
                         <option value="ABD Borsası & ETF">ABD Borsası & ETF</option>
                         <option value="Kripto Para">Kripto Para</option>
@@ -324,7 +324,7 @@
 
                 <div class="lg:col-span-2">
                     <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">İşlem</label>
-                    <select id="tx-type" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-emerald-500 transition">
+                    <select id="tx-type" onchange="onAssetSelectChange()" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-emerald-500 transition">
                         <option value="Alış">Alış</option>
                         <option value="Satış">Satış</option>
                     </select>
@@ -341,7 +341,10 @@
                 </div>
 
                 <div class="lg:col-span-2">
-                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Birim fiyat (₺)</label>
+                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5 flex items-center justify-between">
+                        <span>Birim fiyat (₺)</span>
+                        <span id="tx-spread-hint" class="text-[10px] font-semibold text-amber-600 dark:text-amber-400 hidden"></span>
+                    </label>
                     <input type="number" id="tx-price" step="any" min="0.0001" required placeholder="0,00" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm text-slate-900 dark:text-white tabular-nums placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-emerald-500 transition">
                 </div>
 
@@ -358,7 +361,7 @@
                 <div class="lg:col-span-12 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
                     <div class="text-xs text-slate-500 dark:text-slate-400 px-1 flex flex-wrap items-center gap-3">
                         <span>Toplam İşlem Tutarı: <strong id="tx-total-preview" class="text-slate-900 dark:text-white tabular-nums text-sm ml-1">0,00 ₺</strong></span>
-                        <span id="tx-live-source-hint" class="text-[11px] text-slate-400 hidden sm:inline">• Kaydedilen manuel semboller üst canlı piyasa bandına otomatik eklenir</span>
+                        <span id="tx-live-source-hint" class="text-[11px] text-slate-400 hidden sm:inline">• Altın alımlarında Harem Satış (İşçilikli), satışlarında Harem Alış (Bozdurma) otomatik gelir</span>
                     </div>
                     <button type="submit" class="w-full sm:w-auto px-8 py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white text-sm font-semibold shadow-sm transition active:scale-[0.98]">
                         Kaydet
@@ -372,10 +375,14 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
                 <div>
                     <h2 class="text-base font-semibold text-slate-900 dark:text-white">Varlıklarım</h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Güncel fiyatı tabloda doğrudan yazarak güncelleyebilir veya hedef alarm kurabilirsiniz.</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Altınlarda Harem Altın Bozdurma (Alış) / Tezgah (Satış) makası, kriptoda Binance TRY fiyatı uygulanır.</p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
+                    <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-[11px]">
+                        <button type="button" onclick="setGoldValuationMode('buyback')" id="gold-val-buyback" class="px-2.5 py-1 rounded-lg font-semibold bg-[#0F172A] text-white dark:bg-emerald-600 transition">Bozdurma (Harem Alış)</button>
+                        <button type="button" onclick="setGoldValuationMode('sell')" id="gold-val-sell" class="px-2.5 py-1 rounded-lg font-semibold text-slate-600 dark:text-slate-300 transition">Tezgah (Harem Satış)</button>
+                    </div>
                     <div class="relative">
                         <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
                         <input type="text" id="portfolio-search" oninput="renderPortfolioTable()" placeholder="Varlık ara..." class="pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-emerald-500">
@@ -412,7 +419,7 @@
                 </table>
             </div>
             <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-4">
-                Güncel fiyatı tabloda doğrudan yazarak güncelleyin. Piyasa fiyatları canlı kaynaklar ve referans kurlar ile senkronizedir.
+                Güncel fiyatı tabloda doğrudan yazarak güncelleyin. Altın fiyatları Harem Altın (Alış/Satış), kripto paralar Binance canlı piyasası ile senkronizedir.
             </p>
         </section>
 
@@ -626,18 +633,18 @@
                 { symbol: 'NOK', name: 'Norveç Kronu (NOK)', price: 4.72, change: -0.09, liveType: 'forex', ticker: 'NOK' }
             ],
             'Altın & Kıymetli Maden': [
-                { symbol: 'Gram altın', name: 'Gram Altın (24 Ayar)', price: 5964.82, change: 0.42, liveType: 'metal', ticker: 'GC=F' },
-                { symbol: '22 Ayar Bilezik', name: '22 Ayar Gram Altın', price: 5465.00, change: 0.40, liveType: 'metal', ticker: 'GC=F' },
-                { symbol: 'Çeyrek altın', name: 'Çeyrek Altın', price: 9752.48, change: 0.45, liveType: 'metal', ticker: 'GC=F' },
-                { symbol: 'Yarım altın', name: 'Yarım Altın', price: 19505.00, change: 0.45, liveType: 'metal', ticker: 'GC=F' },
-                { symbol: 'Tam altın', name: 'Tam Altın', price: 39010.00, change: 0.44, liveType: 'metal', ticker: 'GC=F' },
-                { symbol: 'Cumhuriyet altını', name: 'Cumhuriyet Altını', price: 40120.00, change: 0.46, liveType: 'metal', ticker: 'GC=F' },
-                { symbol: 'Ata altın', name: 'Ata Altın', price: 40350.00, change: 0.45, liveType: 'metal', ticker: 'GC=F' },
-                { symbol: 'Ons altın ($)', name: 'Ons Altın (TRY Karşılığı)', price: 185483.11, change: 0.38, liveType: 'yahoo', ticker: 'GC=F' },
-                { symbol: 'Gram gümüş', name: 'Gram Gümüş', price: 72.40, change: -0.15, liveType: 'yahoo', ticker: 'SI=F' },
-                { symbol: 'Ons gümüş ($)', name: 'Ons Gümüş (TRY Karşılığı)', price: 2251.90, change: -0.15, liveType: 'yahoo', ticker: 'SI=F' },
-                { symbol: 'Gram platin', name: 'Gram Platin', price: 1685.00, change: 0.25, liveType: 'yahoo', ticker: 'PL=F' },
-                { symbol: 'Gram paladyum', name: 'Gram Paladyum', price: 1740.00, change: -0.32, liveType: 'yahoo', ticker: 'PA=F' }
+                { symbol: 'Gram altın', name: 'Gram Altın (24 Ayar)', buyPrice: 6059.32, sellPrice: 6138.66, price: 6059.32, change: 0.42, liveType: 'harem', haremKey: 'ALTIN' },
+                { symbol: '22 Ayar Bilezik', name: '22 Ayar Bilezik (İşçilikli)', buyPrice: 5539.69, sellPrice: 5727.35, price: 5539.69, change: 0.40, liveType: 'harem', haremKey: 'AYAR22' },
+                { symbol: 'Çeyrek altın', name: 'Çeyrek Altın (Yeni)', buyPrice: 9926.00, sellPrice: 10155.00, price: 9926.00, change: 0.45, liveType: 'harem', haremKey: 'CEYREK_YENI' },
+                { symbol: 'Yarım altın', name: 'Yarım Altın (Yeni)', buyPrice: 19852.00, sellPrice: 20310.00, price: 19852.00, change: 0.45, liveType: 'harem', haremKey: 'YARIM_YENI' },
+                { symbol: 'Tam altın', name: 'Tam Altın (Yeni)', buyPrice: 39584.00, sellPrice: 40190.00, price: 39584.00, change: 0.44, liveType: 'harem', haremKey: 'TEK_YENI' },
+                { symbol: 'Cumhuriyet altını', name: 'Cumhuriyet (Ata) Altını', buyPrice: 40650.00, sellPrice: 41300.00, price: 40650.00, change: 0.46, liveType: 'harem', haremKey: 'CUMHURIYET' },
+                { symbol: 'Ata altın', name: 'Ata Lira', buyPrice: 40780.00, sellPrice: 41420.00, price: 40780.00, change: 0.45, liveType: 'harem', haremKey: 'ATA_YENI' },
+                { symbol: 'Ons altın ($)', name: 'Ons Altın (TRY Karşılığı)', buyPrice: 185100.00, sellPrice: 185483.11, price: 185100.00, change: 0.38, liveType: 'harem', haremKey: 'ONS' },
+                { symbol: 'Gram gümüş', name: 'Gram Gümüş (Has)', buyPrice: 71.40, sellPrice: 74.10, price: 71.40, change: -0.15, liveType: 'harem', haremKey: 'GUMUSTRY' },
+                { symbol: 'Ons gümüş ($)', name: 'Ons Gümüş (TRY Karşılığı)', buyPrice: 2240.00, sellPrice: 2251.90, price: 2240.00, change: -0.15, liveType: 'yahoo', ticker: 'SI=F' },
+                { symbol: 'Gram platin', name: 'Gram Platin', buyPrice: 1660.00, sellPrice: 1695.00, price: 1660.00, change: 0.25, liveType: 'yahoo', ticker: 'PL=F' },
+                { symbol: 'Gram paladyum', name: 'Gram Paladyum', buyPrice: 1710.00, sellPrice: 1750.00, price: 1710.00, change: -0.32, liveType: 'yahoo', ticker: 'PA=F' }
             ],
             'BIST Hisse Senedi': [
                 { symbol: 'THYAO', name: 'Türk Hava Yolları', price: 314.00, change: 1.85, liveType: 'yahoo', ticker: 'THYAO.IS' },
@@ -671,14 +678,14 @@
                 { symbol: 'QQQ', name: 'Nasdaq 100 ETF (TRY)', price: 25870.00, change: 0.88, liveType: 'yahoo', ticker: 'QQQ' }
             ],
             'Kripto Para': [
-                { symbol: 'BTC', name: 'Bitcoin (BTC)', price: 3350000.00, change: 0.00, liveType: 'crypto', ticker: 'BTC' },
-                { symbol: 'ETH', name: 'Ethereum (ETH)', price: 115000.00, change: 0.00, liveType: 'crypto', ticker: 'ETH' },
-                { symbol: 'SOL', name: 'Solana (SOL)', price: 7200.00, change: 0.00, liveType: 'crypto', ticker: 'SOL' },
-                { symbol: 'BNB', name: 'BNB (BNB)', price: 24500.00, change: 0.00, liveType: 'crypto', ticker: 'BNB' },
-                { symbol: 'XRP', name: 'Ripple (XRP)', price: 74.50, change: 0.00, liveType: 'crypto', ticker: 'XRP' },
-                { symbol: 'AVAX', name: 'Avalanche (AVAX)', price: 1450.00, change: 0.00, liveType: 'crypto', ticker: 'AVAX' },
-                { symbol: 'DOGE', name: 'Dogecoin (DOGE)', price: 13.50, change: 0.00, liveType: 'crypto', ticker: 'DOGE' },
-                { symbol: 'USDT', name: 'Tether (USDT)', price: 50.76, change: 0.00, liveType: 'crypto', ticker: 'USDT' }
+                { symbol: 'BTC', name: 'Bitcoin (Binance BTCTRY)', price: 3385000.00, change: 0.00, liveType: 'crypto', ticker: 'BTC' },
+                { symbol: 'ETH', name: 'Ethereum (Binance ETHTRY)', price: 116400.00, change: 0.00, liveType: 'crypto', ticker: 'ETH' },
+                { symbol: 'SOL', name: 'Solana (Binance SOLTRY)', price: 7340.00, change: 0.00, liveType: 'crypto', ticker: 'SOL' },
+                { symbol: 'BNB', name: 'BNB (Binance BNBTRY)', price: 24500.00, change: 0.00, liveType: 'crypto', ticker: 'BNB' },
+                { symbol: 'XRP', name: 'Ripple (Binance XRPTRY)', price: 74.50, change: 0.00, liveType: 'crypto', ticker: 'XRP' },
+                { symbol: 'AVAX', name: 'Avalanche (Binance AVAXTRY)', price: 1450.00, change: 0.00, liveType: 'crypto', ticker: 'AVAX' },
+                { symbol: 'DOGE', name: 'Dogecoin (Binance DOGETRY)', price: 13.50, change: 0.00, liveType: 'crypto', ticker: 'DOGE' },
+                { symbol: 'USDT', name: 'Tether (Binance USDTTRY)', price: 50.78, change: 0.00, liveType: 'crypto', ticker: 'USDT' }
             ],
             'Yatırım Fonu (TEFAS)': [
                 { symbol: 'PPF', name: 'Para Piyasası Fonu', price: 1.45, change: 0.13 },
@@ -723,18 +730,20 @@
         };
 
         let tickerItems = [
-            { id: 'gram', label: 'GRAM ALTIN', price: 5964.82, unit: '₺', change: 0.42 },
+            { id: 'gram', label: 'HAREM GRAM', price: 6059.32, unit: '₺', change: 0.42 },
             { id: 'usd', label: 'USD/TRY', price: 50.74, unit: '₺', change: 0.12 },
             { id: 'eur', label: 'EUR/TRY', price: 55.26, unit: '₺', change: 0.28 },
             { id: 'bist', label: 'BIST 100', price: 10977.01, unit: 'Puan', change: 1.14 },
-            { id: 'btc', label: 'BTC/TRY', price: 3350000, unit: '₺', change: 0.00 }
+            { id: 'btc', label: 'BINANCE BTC', price: 3385000, unit: '₺', change: 0.00 }
         ];
 
         let appState = {
             transactions: [],
             customPrices: {},
+            marketSpreadPrices: {},
             customTickers: {},
             targetAlarms: {},
+            goldValuationMode: 'buyback',
             displayCurrency: 'TRY',
             chartMode: 'category',
             timeframe: '1A',
@@ -763,10 +772,18 @@
                     }
                 ],
                 customPrices: {
-                    'Altın & Kıymetli Maden::Gram altın': 5964.82
+                    'Altın & Kıymetli Maden::Gram altın': 6059.32
+                },
+                marketSpreadPrices: {
+                    'Altın & Kıymetli Maden::Gram altın': {
+                        buyPrice: 6059.32,
+                        sellPrice: 6138.66,
+                        source: 'Harem Altın'
+                    }
                 },
                 customTickers: {},
                 targetAlarms: {},
+                goldValuationMode: 'buyback',
                 displayCurrency: 'TRY',
                 chartMode: 'category',
                 timeframe: '1A',
@@ -794,7 +811,7 @@
             renderAll();
             renderIconsSafe();
 
-            // Sayfa açılır açılmaz gerçek canlı BTC/TRY, USD/TRY ve portföy fiyatlarını otomatik çek
+            // Sayfa açılır açılmaz Harem Altın + Binance BTC/TRY, USD/TRY ve portföy fiyatlarını otomatik çek
             bootstrapLiveMarketData();
 
             document.getElementById('tx-quantity').addEventListener('input', updateTransactionPreview);
@@ -803,6 +820,8 @@
 
         async function bootstrapLiveMarketData() {
             const liveUsd = await ensureLiveUsdRate(true);
+            await fetchHaremAltinPrices(liveUsd);
+
             const btcQuote = await fetchRealBtcTryPrice(liveUsd);
             if (btcQuote && btcQuote.priceTry > 0) {
                 const btcTicker = tickerItems.find(t => t.id === 'btc');
@@ -836,13 +855,198 @@
             saveState();
             renderAll();
 
-            if (document.getElementById('tx-category').value === 'Kripto Para') {
+            if (document.getElementById('tx-category').value === 'Kripto Para' || document.getElementById('tx-category').value === 'Altın & Kıymetli Maden') {
                 onAssetSelectChange();
             }
         }
 
+        // Play Store Harem Altın Canlı Alış & Satış Veri Çekici
+        async function fetchHaremAltinPrices(usdRate) {
+            const parseHaremNum = (val) => {
+                if (typeof val === 'number') return val;
+                if (!val) return 0;
+                const str = String(val).trim();
+                if (str.includes(',') && str.includes('.')) {
+                    return parseFloat(str.replace(/\./g, '').replace(',', '.')) || 0;
+                }
+                if (str.includes(',')) {
+                    return parseFloat(str.replace(',', '.')) || 0;
+                }
+                return parseFloat(str.replace(/[^0-9.-]/g, '')) || 0;
+            };
+
+            const haremTargetUrls = [
+                'https://www.haremaltin.com/ajax/all_prices',
+                'https://canlipiyasalar.haremaltin.com/tmp/altin.json?dil_kodu=tr'
+            ];
+
+            const haremCodeMap = [
+                { symbol: 'Gram altın', codes: ['ALTIN', 'GRAMALTIN', 'GA'] },
+                { symbol: '22 Ayar Bilezik', codes: ['AYAR22', '22AYAR', 'BILEZIK22'] },
+                { symbol: 'Çeyrek altın', codes: ['CEYREK_YENI', 'CEYREK_ESKI', 'CEYREK'] },
+                { symbol: 'Yarım altın', codes: ['YARIM_YENI', 'YARIM_ESKI', 'YARIM'] },
+                { symbol: 'Tam altın', codes: ['TEK_YENI', 'TAM_YENI', 'TAM'] },
+                { symbol: 'Cumhuriyet altını', codes: ['CUMHURIYET', 'ATA5_YENI', 'CMR'] },
+                { symbol: 'Ata altın', codes: ['ATA_YENI', 'ATA_ESKI', 'ATA'] },
+                { symbol: 'Ons altın ($)', codes: ['ONS', 'XAUUSD'] },
+                { symbol: 'Gram gümüş', codes: ['GUMUSTRY', 'GUMUS'] }
+            ];
+
+            let loaded = false;
+
+            for (const targetUrl of haremTargetUrls) {
+                const proxies = [
+                    `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
+                    `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+                    `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`
+                ];
+
+                for (const proxyUrl of proxies) {
+                    try {
+                        const controller = new AbortController();
+                        const timer = setTimeout(() => controller.abort(), 5000);
+                        const res = await fetch(proxyUrl, { signal: controller.signal });
+                        clearTimeout(timer);
+                        if (!res.ok) continue;
+
+                        const json = await res.json();
+                        const dataObj = json?.data || json;
+                        if (!dataObj || typeof dataObj !== 'object') continue;
+
+                        const goldList = MARKET_CATALOG['Altın & Kıymetli Maden'] || [];
+
+                        haremCodeMap.forEach(rule => {
+                            for (const code of rule.codes) {
+                                const entry = dataObj[code];
+                                if (entry) {
+                                    const buyVal = parseHaremNum(entry.alis || entry.Alış || entry.buying);
+                                    const sellVal = parseHaremNum(entry.satis || entry.Satış || entry.selling);
+                                    const chgVal = parseHaremNum(entry.degisim || entry.Değişim || entry.change);
+
+                                    if (buyVal > 0 && sellVal > 0) {
+                                        const finalBuy = rule.symbol === 'Ons altın ($)' && buyVal < 10000 ? Number((buyVal * usdRate).toFixed(2)) : buyVal;
+                                        const finalSell = rule.symbol === 'Ons altın ($)' && sellVal < 10000 ? Number((sellVal * usdRate).toFixed(2)) : sellVal;
+
+                                        const item = goldList.find(i => i.symbol === rule.symbol);
+                                        if (item) {
+                                            item.buyPrice = finalBuy;
+                                            item.sellPrice = finalSell;
+                                            item.price = appState.goldValuationMode === 'sell' ? finalSell : finalBuy;
+                                            if (chgVal) item.change = chgVal;
+                                        }
+
+                                        const stateKey = `Altın & Kıymetli Maden::${rule.symbol}`;
+                                        appState.marketSpreadPrices[stateKey] = {
+                                            buyPrice: finalBuy,
+                                            sellPrice: finalSell,
+                                            source: 'Harem Altın Canlı'
+                                        };
+
+                                        if (appState.customPrices[stateKey] !== undefined) {
+                                            appState.customPrices[stateKey] = appState.goldValuationMode === 'sell' ? finalSell : finalBuy;
+                                        }
+
+                                        if (rule.symbol === 'Gram altın') {
+                                            const gramTicker = tickerItems.find(t => t.id === 'gram');
+                                            if (gramTicker) {
+                                                gramTicker.price = finalBuy;
+                                                if (chgVal) gramTicker.change = chgVal;
+                                            }
+                                        }
+                                        loaded = true;
+                                        break;
+                                    }
+                                }
+                            }
+                        });
+
+                        if (dataObj['USDTRY']) {
+                            const uSell = parseHaremNum(dataObj['USDTRY'].satis);
+                            if (uSell > 0) {
+                                const usdTicker = tickerItems.find(t => t.id === 'usd');
+                                if (usdTicker) usdTicker.price = uSell;
+                                const usdCat = (MARKET_CATALOG['Döviz'] || []).find(i => i.symbol === 'USD');
+                                if (usdCat) usdCat.price = uSell;
+                            }
+                        }
+                        if (dataObj['EURTRY']) {
+                            const eSell = parseHaremNum(dataObj['EURTRY'].satis);
+                            if (eSell > 0) {
+                                const eurTicker = tickerItems.find(t => t.id === 'eur');
+                                if (eurTicker) eurTicker.price = eSell;
+                                const eurCat = (MARKET_CATALOG['Döviz'] || []).find(i => i.symbol === 'EUR');
+                                if (eurCat) eurCat.price = eSell;
+                            }
+                        }
+
+                        if (loaded) break;
+                    } catch (e) {}
+                }
+                if (loaded) break;
+            }
+        }
+
+        function setGoldValuationMode(mode) {
+            appState.goldValuationMode = mode;
+            const btnBuyback = document.getElementById('gold-val-buyback');
+            const btnSell = document.getElementById('gold-val-sell');
+            if (btnBuyback && btnSell) {
+                btnBuyback.className = mode === 'buyback'
+                    ? 'px-2.5 py-1 rounded-lg font-semibold bg-[#0F172A] text-white dark:bg-emerald-600 transition'
+                    : 'px-2.5 py-1 rounded-lg font-semibold text-slate-600 dark:text-slate-300 transition';
+                btnSell.className = mode === 'sell'
+                    ? 'px-2.5 py-1 rounded-lg font-semibold bg-[#0F172A] text-white dark:bg-emerald-600 transition'
+                    : 'px-2.5 py-1 rounded-lg font-semibold text-slate-600 dark:text-slate-300 transition';
+            }
+
+            Object.entries(appState.marketSpreadPrices || {}).forEach(([key, spread]) => {
+                if (spread && spread.buyPrice && spread.sellPrice) {
+                    appState.customPrices[key] = mode === 'sell' ? spread.sellPrice : spread.buyPrice;
+                }
+            });
+            saveState();
+            renderAll();
+            showToast(
+                mode === 'buyback'
+                    ? 'Altın değerlemesi Harem Altın Bozdurma (Alış) fiyatına göre güncellendi.'
+                    : 'Altın değerlemesi Harem Altın Tezgah (Satış) fiyatına göre güncellendi.',
+                'info'
+            );
+        }
+
+        // Binance Doğrudan Canlı BTC/TRY Çekici (1. Binance BTCTRY -> 2. Binance BTCUSDT × TRY -> 3. CoinGecko)
         async function fetchRealBtcTryPrice(usdRate) {
-            // 1. CoinGecko Doğrudan TRY + 24s Değişim
+            // 1. Binance Doğrudan BTCTRY 24hr
+            try {
+                const bTry = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCTRY');
+                if (bTry.ok) {
+                    const d = await bTry.json();
+                    if (d && parseFloat(d.lastPrice) > 0) {
+                        return {
+                            priceTry: parseFloat(d.lastPrice),
+                            change24h: parseFloat(d.priceChangePercent || 0),
+                            source: 'Binance Canlı (BTCTRY)'
+                        };
+                    }
+                }
+            } catch (e) {}
+
+            // 2. Binance BTCUSDT × Canlı USD/TRY
+            try {
+                const bUsdt = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT');
+                if (bUsdt.ok) {
+                    const d = await bUsdt.json();
+                    if (d && parseFloat(d.lastPrice) > 0) {
+                        return {
+                            priceTry: parseFloat(d.lastPrice) * usdRate,
+                            change24h: parseFloat(d.priceChangePercent || 0),
+                            source: 'Binance Canlı (BTCUSDT × TRY)'
+                        };
+                    }
+                }
+            } catch (e) {}
+
+            // 3. Yedek: CoinGecko Doğrudan TRY
             try {
                 const cgRes = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=try,usd&include_24hr_change=true');
                 if (cgRes.ok) {
@@ -852,37 +1056,6 @@
                             priceTry: cgData.bitcoin.try,
                             change24h: cgData.bitcoin.try_24h_change || 0,
                             source: 'CoinGecko Canlı TRY'
-                        };
-                    }
-                }
-            } catch (e) {}
-
-            // 2. Binance Doğrudan BTCTRY 24hr
-            try {
-                const bTry = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCTRY');
-                if (bTry.ok) {
-                    const d = await bTry.json();
-                    if (d && parseFloat(d.lastPrice) > 0) {
-                        return {
-                            priceTry: parseFloat(d.lastPrice),
-                            change24h: parseFloat(d.priceChangePercent || 0),
-                            source: 'Binance BTCTRY'
-                        };
-                    }
-                }
-            } catch (e) {}
-
-            // 3. Coinbase BTC-USD × Canlı USD/TRY
-            try {
-                const cbRes = await fetch('https://api.coinbase.com/v2/prices/BTC-USD/spot');
-                if (cbRes.ok) {
-                    const cbData = await cbRes.json();
-                    const usdVal = parseFloat(cbData?.data?.amount || 0);
-                    if (usdVal > 0) {
-                        return {
-                            priceTry: usdVal * usdRate,
-                            change24h: 0,
-                            source: 'Coinbase BTC-USD × TRY'
                         };
                     }
                 }
@@ -1164,6 +1337,10 @@
 
                 const shortCat = h.category.split('/')[0].trim();
                 const isAlarmTriggered = h.targetPrice && h.currentPrice >= h.targetPrice;
+                const spreadInfo = appState.marketSpreadPrices?.[h.key];
+                const spreadBadgeHtml = spreadInfo
+                    ? `<div class="text-[10px] text-slate-400 dark:text-slate-500 mt-1 tabular-nums">Harem Alış: ${formatNumber(spreadInfo.buyPrice, 0, 2)} | Satış: ${formatNumber(spreadInfo.sellPrice, 0, 2)}</div>`
+                    : '';
 
                 return `
                     <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
@@ -1182,6 +1359,7 @@
                                 value="${h.currentPrice}"
                                 onchange="updateInlinePrice('${h.key}', this.value)"
                                 class="w-28 text-center font-semibold text-slate-900 dark:text-white bg-slate-100/90 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-emerald-500 transition">
+                            ${spreadBadgeHtml}
                         </td>
                         <td class="py-3.5 px-2 text-right font-semibold text-slate-900 dark:text-white tabular-nums">
                             ${formatMoney(h.currentValue)}
@@ -1513,9 +1691,12 @@
             const manualInput = document.getElementById('tx-manual-symbol');
             const customNameInput = document.getElementById('tx-custom-name');
             const priceInput = document.getElementById('tx-price');
+            const spreadHint = document.getElementById('tx-spread-hint');
             const category = document.getElementById('tx-category').value;
+            const txType = document.getElementById('tx-type').value;
 
             lastResolvedMeta = null;
+            if (spreadHint) spreadHint.classList.add('hidden');
 
             if (assetSelect.value === '__MANUAL__') {
                 manualInput.value = '';
@@ -1527,11 +1708,28 @@
                 manualInput.value = '';
                 customNameInput.value = '';
                 const symbolVal = assetSelect.value;
+                const catList = MARKET_CATALOG[category] || [];
+                const foundItem = catList.find(i => i.symbol === symbolVal);
+
+                // Altın & Kıymetli Madenlerde Alışta Harem Satış (İşçilikli), Satışta Harem Alış (Bozdurma) fiyatını getir
+                if (foundItem && foundItem.buyPrice && foundItem.sellPrice) {
+                    const activeFormPrice = txType === 'Alış' ? foundItem.sellPrice : foundItem.buyPrice;
+                    priceInput.value = activeFormPrice;
+                    if (spreadHint) {
+                        spreadHint.textContent = txType === 'Alış' ? 'Harem Satış' : 'Harem Alış';
+                        spreadHint.classList.remove('hidden');
+                    }
+                    setLiveFetchStatus(
+                        `Harem Altın Alış: ${formatNumber(foundItem.buyPrice, 0, 2)} ₺ | Satış: ${formatNumber(foundItem.sellPrice, 0, 2)} ₺`,
+                        'success'
+                    );
+                    updateTransactionPreview();
+                    return;
+                }
+
                 const price = selectedOption ? selectedOption.getAttribute('data-price') : '';
                 if (price) priceInput.value = price;
 
-                const catList = MARKET_CATALOG[category] || [];
-                const foundItem = catList.find(i => i.symbol === symbolVal);
                 const querySymbol = foundItem && foundItem.ticker ? foundItem.ticker : symbolVal;
 
                 setLiveFetchStatus(`"${symbolVal}" için canlı piyasa fiyatı doğrulanıyor...`, 'loading');
@@ -1677,7 +1875,45 @@
                     }
                 }
 
-                // 3a. CoinGecko Arama + Doğrudan TRY Fiyatı
+                // 3a. Binance Doğrudan TRY Paritesi (Örn: BTCTRY, ETHTRY, SOLTRY, USDTTRY)
+                try {
+                    const binanceTryRes = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${cleanCoin}TRY`);
+                    if (binanceTryRes.ok) {
+                        const bTryData = await binanceTryRes.json();
+                        if (bTryData && bTryData.price && parseFloat(bTryData.price) > 0) {
+                            const directTry = parseFloat(bTryData.price);
+                            return {
+                                symbol: cleanCoin,
+                                displayName: cleanCoin,
+                                priceTry: Number(directTry.toFixed(directTry < 1 ? 6 : 2)),
+                                source: 'Binance Canlı TRY Piyasası',
+                                liveType: 'crypto',
+                                resolvedTicker: cleanCoin
+                            };
+                        }
+                    }
+                } catch (e) {}
+
+                // 3b. Binance USDT Paritesi × Canlı USD/TRY
+                try {
+                    const binanceUsdtRes = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${cleanCoin}USDT`);
+                    if (binanceUsdtRes.ok) {
+                        const bUsdtData = await binanceUsdtRes.json();
+                        if (bUsdtData && bUsdtData.price && parseFloat(bUsdtData.price) > 0) {
+                            const tryPrice = parseFloat(bUsdtData.price) * usdRate;
+                            return {
+                                symbol: cleanCoin,
+                                displayName: cleanCoin,
+                                priceTry: Number(tryPrice.toFixed(tryPrice < 1 ? 6 : 2)),
+                                source: 'Binance Canlı (USDT × TRY)',
+                                liveType: 'crypto',
+                                resolvedTicker: cleanCoin
+                            };
+                        }
+                    }
+                } catch (e) {}
+
+                // 3c. Yedek: CoinGecko Doğrudan TRY Fiyatı
                 try {
                     const searchRes = await fetch(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(cleanCoin)}`);
                     if (searchRes.ok) {
@@ -1699,45 +1935,6 @@
                                     };
                                 }
                             }
-                        }
-                    }
-                } catch (e) {}
-
-                // 3b. Binance Doğrudan TRY Paritesi
-                try {
-                    const binanceTryRes = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${cleanCoin}TRY`);
-                    if (binanceTryRes.ok) {
-                        const bTryData = await binanceTryRes.json();
-                        if (bTryData && bTryData.price && parseFloat(bTryData.price) > 0) {
-                            const directTry = parseFloat(bTryData.price);
-                            return {
-                                symbol: cleanCoin,
-                                displayName: cleanCoin,
-                                priceTry: Number(directTry.toFixed(directTry < 1 ? 6 : 2)),
-                                source: 'Binance Canlı TRY Piyasası',
-                                liveType: 'crypto',
-                                resolvedTicker: cleanCoin
-                            };
-                        }
-                    }
-                } catch (e) {}
-
-                // 3c. Coinbase Spot USD × Güncel USD/TRY
-                try {
-                    const cbRes = await fetch(`https://api.coinbase.com/v2/prices/${cleanCoin}-USD/spot`);
-                    if (cbRes.ok) {
-                        const cbData = await cbRes.json();
-                        const usdVal = parseFloat(cbData?.data?.amount || 0);
-                        if (usdVal > 0) {
-                            const tryPrice = usdVal * usdRate;
-                            return {
-                                symbol: cleanCoin,
-                                displayName: cleanCoin,
-                                priceTry: Number(tryPrice.toFixed(tryPrice < 1 ? 6 : 2)),
-                                source: 'Coinbase Canlı (USD×TRY)',
-                                liveType: 'crypto',
-                                resolvedTicker: cleanCoin
-                            };
                         }
                     }
                 } catch (e) {}
@@ -1915,10 +2112,19 @@
                 };
                 appState.customPrices[key] = price;
                 syncCustomTickersToBar();
-            } else if (appState.customPrices[key] === undefined) {
+            } else {
                 const catItems = MARKET_CATALOG[category] || [];
                 const found = catItems.find(i => i.symbol === assetName);
-                appState.customPrices[key] = found ? found.price : price;
+                if (found && found.buyPrice && found.sellPrice) {
+                    appState.marketSpreadPrices[key] = {
+                        buyPrice: found.buyPrice,
+                        sellPrice: found.sellPrice,
+                        source: 'Harem Altın'
+                    };
+                    appState.customPrices[key] = appState.goldValuationMode === 'sell' ? found.sellPrice : found.buyPrice;
+                } else if (appState.customPrices[key] === undefined) {
+                    appState.customPrices[key] = found ? found.price : price;
+                }
             }
 
             if (!isNaN(targetPrice) && targetPrice > 0) {
@@ -1943,7 +2149,7 @@
             document.getElementById('tx-manual-symbol').value = '';
             document.getElementById('tx-target-price').value = '';
             lastResolvedMeta = null;
-            setLiveFetchStatus('Canlı piyasa fiyatı otomatik getirilir', 'neutral');
+            setLiveFetchStatus('Harem Altın (Alış/Satış) & Binance canlı fiyatı otomatik getirilir', 'neutral');
             updateTransactionPreview();
 
             showToast(`${type} işlemi kaydedildi: ${quantity} ${assetName}`, 'success');
@@ -1985,9 +2191,10 @@
             if (isManual) {
                 const icon = document.getElementById('refresh-icon');
                 if (icon) icon.classList.add('animate-spin');
-                showToast('Canlı piyasa verileri güncelleniyor...', 'info');
+                showToast('Harem Altın ve Binance canlı verileri güncelleniyor...', 'info');
 
                 const liveUsd = await ensureLiveUsdRate(true);
+                await fetchHaremAltinPrices(liveUsd);
 
                 const btcFresh = await fetchRealBtcTryPrice(liveUsd);
                 if (btcFresh && btcFresh.priceTry > 0) {
@@ -2002,6 +2209,9 @@
 
                 const metrics = calculatePortfolioMetrics();
                 for (const h of metrics.holdings) {
+                    if (h.category === 'Altın & Kıymetli Maden' && appState.marketSpreadPrices?.[h.key]) {
+                        continue;
+                    }
                     const catList = MARKET_CATALOG[h.category] || [];
                     const catMatch = catList.find(i => i.symbol.toLowerCase() === h.asset.toLowerCase());
                     const customMeta = appState.customTickers?.[h.key];
@@ -2038,7 +2248,7 @@
                 renderAll();
 
                 if (icon) setTimeout(() => icon.classList.remove('animate-spin'), 400);
-                showToast('Tüm canlı piyasa fiyatları gerçek kaynaklardan güncellendi.', 'success');
+                showToast('Harem Altın ve Binance fiyatları gerçek kaynaklardan güncellendi.', 'success');
                 return;
             }
 
@@ -2247,8 +2457,10 @@
             appState = {
                 transactions: [],
                 customPrices: {},
+                marketSpreadPrices: {},
                 customTickers: {},
                 targetAlarms: {},
+                goldValuationMode: 'buyback',
                 displayCurrency: appState.displayCurrency,
                 chartMode: 'category',
                 timeframe: '1A',
