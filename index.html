@@ -149,9 +149,11 @@
                 </div>
 
                 <!-- Gizlilik Modu (Bakiye Maskeleme) Butonu -->
-                <button onclick="togglePrivacyMode()" id="btn-privacy-toggle" title="Bakiyeleri Gizle / Göster" class="p-2.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition shadow-sm">
-                    <i data-lucide="eye" id="privacy-icon-visible" class="w-4 h-4"></i>
-                    <i data-lucide="eye-off" id="privacy-icon-hidden" class="w-4 h-4 hidden text-amber-500"></i>
+                <button onclick="togglePrivacyMode()" id="btn-privacy-toggle" title="Bakiyeleri Gizle / Göster" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-semibold transition shadow-sm">
+                    <span id="privacy-icon-wrap" class="inline-flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </span>
+                    <span id="privacy-btn-label" class="hidden sm:inline">Gizle</span>
                 </button>
 
                 <!-- Gerçek API Bağlantı Butonu -->
@@ -174,8 +176,9 @@
                     <span id="kpi-total-label" class="text-xs font-medium text-slate-500 dark:text-slate-400">Şu anki param (Bozdurma)</span>
                     <div class="flex items-center gap-1.5">
                         <button type="button" onclick="togglePrivacyMode()" title="Tutarı Maskele / Göster" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
-                            <i data-lucide="eye" id="card-privacy-eye" class="w-3.5 h-3.5"></i>
-                            <i data-lucide="eye-off" id="card-privacy-eye-off" class="w-3.5 h-3.5 hidden text-amber-500"></i>
+                            <span id="card-privacy-icon-wrap" class="inline-flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </span>
                         </button>
                         <span class="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-[#0D7A5F] dark:text-emerald-400">
                             <i data-lucide="wallet" class="w-4 h-4"></i>
@@ -715,7 +718,7 @@
             'DOLAR': 'USD', 'AMERIKAN DOLARI': 'USD',
             'EURO': 'EUR', 'AVRO': 'EUR',
             'STERLIN': 'GBP', 'İNGİLİZ STERLİNİ': 'GBP', 'INGILIZ STERLINI': 'GBP',
-            'FRANK': 'CHF', 'İSVİÇRE FRANGI': 'CHF', 'ISVICRE FRANGI': 'CHF',
+            'FRANK': 'CHF', 'İSVİÇRE FRANGı': 'CHF', 'ISVICRE FRANGI': 'CHF',
             'YEN': 'JPY', 'JAPON YENİ': 'JPY',
             'RİYAL': 'SAR', 'RIYAL': 'SAR',
             'DİRHEM': 'AED', 'DIRHEM': 'AED',
@@ -837,20 +840,18 @@
 
         function applyPrivacyUI() {
             const btn = document.getElementById('btn-privacy-toggle');
-            const iconVis = document.getElementById('privacy-icon-visible');
-            const iconHid = document.getElementById('privacy-icon-hidden');
-            const cardEye = document.getElementById('card-privacy-eye');
-            const cardEyeOff = document.getElementById('card-privacy-eye-off');
+            const labelEl = document.getElementById('privacy-btn-label');
+            const topWrap = document.getElementById('privacy-icon-wrap');
+            const cardWrap = document.getElementById('card-privacy-icon-wrap');
             const isHidden = Boolean(appState.privacyMode);
 
-            if (iconVis && iconHid) {
-                iconVis.classList.toggle('hidden', isHidden);
-                iconHid.classList.toggle('hidden', !isHidden);
-            }
-            if (cardEye && cardEyeOff) {
-                cardEye.classList.toggle('hidden', isHidden);
-                cardEyeOff.classList.toggle('hidden', !isHidden);
-            }
+            const eyeOpenSvg = `<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`;
+            const eyeOffSvg = `<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>`;
+
+            if (topWrap) topWrap.innerHTML = isHidden ? eyeOffSvg : eyeOpenSvg;
+            if (cardWrap) cardWrap.innerHTML = isHidden ? eyeOffSvg : eyeOpenSvg;
+            if (labelEl) labelEl.textContent = isHidden ? 'Göster' : 'Gizle';
+
             if (btn) {
                 if (isHidden) {
                     btn.classList.add('border-amber-400', 'dark:border-amber-600', 'bg-amber-50/70', 'dark:bg-amber-950/30');
@@ -1759,7 +1760,7 @@
                         {
                             label: 'Toplam Maliyet',
                             data: costSeries,
-                            borderColor: isDark ? '#64748B' : '#94A3B8',
+                            borderColor: isDark ? '#64A3B8' : '#94A3B8',
                             borderDash: [5, 5],
                             borderWidth: 1.8,
                             fill: false,
