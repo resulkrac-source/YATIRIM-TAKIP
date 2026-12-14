@@ -1,9 +1,13 @@
-/* live-harem.js — Yatırım Takip Pro için Harem Altın canlı veri eklentisi */
+/* live-harem.js — Yatırım Takip Pro için Harem Altın canlı veri eklentisi
+ * Kullanım: index.html'de ana <script> bloğundan SONRA, </body> öncesine:
+ *   <script src="./live-harem.js"></script>
+ * Sıra: 1) Socket.IO canlı akış  2) 30 sn'de bir HTTP (mevcut proxy kodun) yedeği
+ */
 (function () {
     const CFG = {
-        SOCKET_URL: 'https://hrmsocketonly.haremaltin.com',
+        SOCKET_URL: 'https://hrmsocketonly.haremaltin.com', // DevTools > Network > WS ile doğrula
         EVENT: 'price_changed',
-        POLL_MS: 30000,
+        POLL_MS: 45000,
         DEBUG: true
     };
 
@@ -44,6 +48,7 @@
         }
         const key = 'Altın & Kıymetli Maden::' + symbol;
         appState.marketSpreadPrices[key] = { buyPrice: b, sellPrice: s, source: 'Harem Canlı' };
+        // Portföyde bu varlık varsa güncel değeri de güncelle
         if (appState.customPrices[key] !== undefined) {
             appState.customPrices[key] = appState.goldValuationMode === 'sell' ? s : b;
         }
@@ -58,6 +63,7 @@
         return true;
     }
 
+    // Gelen veriyi (soket ya da HTTP) işler; kaç kalem güncellediğini döner
     function handlePayload(msg) {
         let p = msg;
         if (Array.isArray(p)) p = p[0];
@@ -106,7 +112,7 @@
             renderTimer = null;
             saveState();
             renderAll();
-        }, 2000);
+        }, 2000); // soket sık mesaj atar, ekranı en fazla 2 sn'de bir çiz
     }
 
     function setUi(on) {
@@ -136,12 +142,12 @@
         });
     }
 
+    // index.html'deki bootstrapLiveMarketData: Harem + BTC + portföydeki tüm varlıkları
+    // (BIST, ABD, kripto, döviz) gerçek kaynaklardan sessizce çekip ekranı yeniler
     async function pollHttp() {
-        if (Date.now() - lastSocketMsg < 60000) return;
         try {
-            await fetchHaremAltinPrices(getUsdRate());
-            touchAndRender();
-            log('HTTP yedeği çalıştı');
+            await bootstrapLiveMarketData();
+            log('Periyodik gerçek veri yenilemesi tamam');
         } catch (e) { log('HTTP hata', e); }
     }
 
@@ -161,6 +167,7 @@
             if (!lastSocketMsg) showToast('Harem soketine bağlanılamadı, HTTP yedeği kullanılıyor.', 'info');
         });
 
+        // Olay adından bağımsız dinle: ALTIN anahtarı içeren her mesajı işle
         socket.onAny((event, msg) => {
             log('olay:', event, msg);
             if (handlePayload(msg) > 0) {
@@ -175,7 +182,7 @@
         running = true;
         setUi(true);
         connectSocket();
-        pollHttp();
+        // İlk yükleme zaten index.html tarafından yapıldı; sonrası periyodik
         pollTimer = setInterval(pollHttp, CFG.POLL_MS);
     }
 
@@ -187,10 +194,13 @@
         showToast('Canlı akış durduruldu.', 'info');
     }
 
+    // Mevcut "Canlı Akış" anahtarını bu eklentiye bağla
     window.toggleLiveStream = function () { running ? stopLive() : startLive(); };
 
+    // Sayfa açılınca otomatik başlat
     window.addEventListener('load', () => setTimeout(startLive, 1500));
 
+    // Uygulama arka plandan telefona dönünce bağlantıyı tazele
     document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible' && running) {
             if (socket && !socket.connected) socket.connect();
